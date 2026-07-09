@@ -1,0 +1,128 @@
+[
+    {
+        "min_yield": 0,
+        "max_yield": 10,
+        "products": [
+            {
+                "name": "Small Product",
+                "use": "Used for small-scale manufacturing, such as electronics components."
+            }
+        ],
+        "wastage": [
+            {
+                "name": "Aluminum dross",
+                "percentage": 50,
+                "toxic_action": "Releases harmful particulate matter when exposed to moisture.",
+                "effect": "Causes respiratory issues and environmental contamination."
+            },
+            {
+                "name": "Spent potlining",
+                "percentage": 30,
+                "toxic_action": "Contains cyanide and fluoride, leaches into soil and water.",
+                "effect": "Severe soil and water pollution, harming plant and animal life."
+            },
+            {
+                "name": "Red mud",
+                "percentage": 20,
+                "toxic_action": "Highly alkaline, can contaminate water sources.",
+                "effect": "Destroys aquatic ecosystems, causes skin and eye irritation."
+            }
+        ]
+    },
+    {
+        "min_yield": 10,
+        "max_yield": 50,
+        "products": [
+            {
+                "name": "Medium Product",
+                "use": "Typically used for medium-scale consumer goods, such as kitchenware."
+            }
+        ],
+        "wastage": [
+            {
+                "name": "Aluminum dross",
+                "percentage": 60,
+                "toxic_action": "Releases particulate matter harmful to air quality.",
+                "effect": "Causes respiratory issues and environmental contamination."
+            },
+            {
+                "name": "Bauxite residue",
+                "percentage": 40,
+                "toxic_action": "Highly alkaline and damages ecosystems.",
+                "effect": "Environmental damage and harm to aquatic life."
+            }
+        ]
+    },
+    {
+        "min_yield": 50,
+        "max_yield": 500,
+        "products": [
+            {
+                "name": "Large Product",
+                "use": "Utilized in automotive parts and heavy machinery."
+            }
+        ],
+        "wastage": [
+            {
+                "name": "Spent potlining",
+                "percentage": 40,
+                "toxic_action": "Cyanide and fluoride leach into soil and water.",
+                "effect": "Severe soil and water pollution, harming ecosystems."
+            },
+            {
+                "name": "Aluminum oxide",
+                "percentage": 60,
+                "toxic_action": "Releases fine particles hazardous to lungs.",
+                "effect": "Leads to chronic respiratory diseases like silicosis."
+            }
+        ]
+    },
+    {
+        "min_yield": 500,
+        "max_yield": 5000,
+        "products": [
+            {
+                "name": "Extra Large Product",
+                "use": "Suitable for large infrastructure projects like bridges and towers."
+            }
+        ],
+        "wastage": [
+            {
+                "name": "Red mud",
+                "percentage": 55,
+                "toxic_action": "Highly alkaline, can contaminate water sources.",
+                "effect": "Destroys aquatic ecosystems, causes skin and eye irritation."
+            },
+            {
+                "name": "Bauxite residue",
+                "percentage": 45,
+                "toxic_action": "Highly alkaline, damages ecosystems.",
+                "effect": "Significant environmental damage and harm to aquatic life."
+            }
+        ]
+    },
+    {
+        "min_yield": 5000,
+        "max_yield": 100000,
+        "products": [
+            {
+                "name": "Super Extra Large Product",
+                "use": "Used for aerospace and space shuttle components."
+            }
+        ],
+        "wastage": [
+            {
+                "name": "Aluminum dross",
+                "percentage": 65,
+                "toxic_action": "Releases harmful particulate matter when exposed to moisture.",
+                "effect": "Causes respiratory issues and environmental contamination."
+            },
+            {
+                "name": "Spent potlining",
+                "percentage": 35,
+                "toxic_action": "Contains cyanide and fluoride, leaches into soil and water.",
+                "effect": "Severe soil and water pollution, harming plant and animal life."
+            }
+        ]
+    }
+]

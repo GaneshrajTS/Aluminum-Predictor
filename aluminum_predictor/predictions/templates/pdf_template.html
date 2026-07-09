@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00796b;
+            margin-bottom: 30px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        p strong {
+            color: #d32f2f;
+        }
+
+        .result-container {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-container p {
+            margin: 0;
+        }
+
+        img {
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        footer a {
+            color: #00796b;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Prediction Report</h1>
+
+    <div class="result-container">
+        <p><strong>Raw Material Input:</strong> {{ raw_material }} Kg</p>
+        <p><strong>Predicted Aluminum Yield:</strong> {{ predicted_yield }} Kg</p>
+        <p><strong>Total Predicted Wastage:</strong> {{ predicted_wastage }} Kg</p>
+        <p><strong>Predicted Recycle:</strong> {{ predicted_recycle }} Kg</p>
+    </div>
+
+    <img src="data:image/png;base64,{{ pie_chart_base64 }}" alt="Wastage Pie Chart">
+
+    <footer>
+        <p>See Products You Can Make and Wastage Breakdown</p>
+        <p><a href="{{ wastage_breakdown_url }}">View Wastage Breakdown</a> | <a href="{{ products_url }}">View Products</a></p>
+    </footer>
+</body>
+</html>

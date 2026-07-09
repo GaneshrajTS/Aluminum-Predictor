@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #ffebee);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #00796b;
+            margin-bottom: 20px;
+        }
+
+        .result-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .result-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 600px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .result-card p {
+            font-size: 1.2rem;
+            color: #00796b;
+        }
+
+        .result-card p strong {
+            color: #d32f2f;
+        }
+
+        .next-steps {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .next-steps a {
+            font-size: 1.2rem;
+            color: #ffffff;
+            background-color: #00796b;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+            text-align: center;
+        }
+
+        .next-steps a:hover {
+            background-color: #004d40;
+        }
+
+        .explanation {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .explanation h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            color: #00796b;
+            margin-bottom: 20px;
+        }
+
+        .explanation p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Footer section for making another prediction */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        footer a {
+            color: #d32f2f;
+            text-decoration: none;
+            font-size: 1.2rem;
+            border: 2px solid #d32f2f;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        footer a:hover {
+            background-color: #d32f2f;
+            color: #fff;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .result-container {
+                flex-direction: column;
+            }
+
+            .result-card, .next-steps {
+                max-width: 100%;
+            }
+
+            .next-steps {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Prediction Result</h1>
+
+    <div class="result-container">
+        
+        <div class="result-card">
+            <p><strong>Raw Material Input:</strong> {{ raw_material }} Kg</p>
+            <p><strong>Predicted Aluminum Yield:</strong> {{ predicted_yield }} Kg</p>
+            <p><strong>Total Predicted Wastage:</strong> {{ predicted_wastage }} Kg</p>
+            <p><strong>Predicted Recycle:</strong> {{ predicted_recycle }} Kg</p>
+        </div>
+
+        
+        <div class="next-steps">
+            <a href="{% url 'products' predicted_yield %}">See Products You Can Make</a>
+            <a href="{% url 'wastage' predicted_yield %}">See Wastage Breakdown</a>
+            <a href="{% url 'generate_pdf' raw_material=raw_material predicted_yield=predicted_yield predicted_wastage=predicted_wastage predicted_recycle=predicted_recycle %}">Download PDF</a>
+        </div>
+    </div>
+
+    
+    <div class="explanation">
+        <h2>How Are These Predictions Calculated?</h2>
+        <p><strong>Predicted Aluminum Yield:</strong> This is the estimated amount of aluminum you can get from the raw material input. We use a predictive model that considers various factors, such as material purity and industry standards.</p>
+        <p><strong>Total Predicted Wastage:</strong> Wastage is calculated based on the material’s expected losses during the production process, which can vary depending on the quality of the raw material.</p>
+        <p><strong>Predicted Recycle:</strong> This is the amount of material that can be recycled from the waste, using an estimate based on industry practices for recycling aluminum.</p>
+    </div>
+
+    
+    <footer>
+        <a href="{% url 'predict_again' %}">Make Another Prediction</a>
+    </footer>
+
+</body>
+</html>

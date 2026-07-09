@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aluminum Predictor</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #e3f2fd, #ffebee);
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background: #039be5;
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        form {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            font-size: 1rem;
+            border: 2px solid #039be5;
+            border-radius: 8px;
+            width: 300px;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            color: #fff;
+            background-color: #039be5;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0288d1;
+        }
+
+        hr {
+            border: 0;
+            height: 2px;
+            background-color: #039be5;
+            margin: 40px 0;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #0288d1;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        footer {
+            background: #039be5;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .image-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .image-container img {
+            max-width: 80%;
+            border-radius: 15px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            input[type="text"] {
+                width: 100%;
+            }
+
+            .image-container img {
+                max-width: 100%;
+            }
+
+            button {
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% load static %}
+    <header>
+        <h1>Aluminum Predictor</h1>
+    </header>
+    <section class="content">
+        <h2>Enter Raw Material</h2>
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="raw_material" placeholder="Raw Material in Kg">
+            <button type="submit">Predict</button>
+        </form>
+        <div class="image-container">
+            <img src="http://127.0.0.1:8000/static/image/aluminum_material.jpg" alt="Aluminum Material">
+        </div>
+        <hr>
+        <h2>About Aluminum</h2>
+        <p>Aluminum is a lightweight, silvery-white metal. It's the most abundant metal in the Earth's crust and is widely used in various industries due to its excellent properties.</p>
+        
+        <h2>History of Aluminum</h2>
+        <p>Aluminum was identified as an element in 1808 by Sir Humphry Davy. Commercial production began in the 19th century, with the Hall-Héroult process making aluminum production more cost-effective.</p>
+
+        <h2>Physical Characteristics</h2>
+        <p>Aluminum is known for its low density, corrosion resistance, malleability, and ductility, making it ideal for use in industries like automotive and aerospace.</p>
+
+        <h2>Chemistry of Aluminum</h2>
+        <p>Aluminum's atomic number is 13, and it most commonly forms a +3 oxidation state. It reacts with oxygen to form a protective aluminum oxide layer that prevents further corrosion.</p>
+
+        <h2>Natural Occurrence</h2>
+        <p>Aluminum is found primarily in the mineral bauxite. Through refining, alumina is produced and later smelted to yield aluminum metal.</p>
+
+        <h2>Environmental Effects</h2>
+        <p>The production of aluminum impacts the environment, especially in the mining of bauxite. However, recycling aluminum significantly reduces energy consumption and greenhouse gas emissions.</p>
+    </section>
+
+    <footer>
+        <p>© 2024 Aluminum Predictor</p>
+    </footer>
+</body>
+</html>
